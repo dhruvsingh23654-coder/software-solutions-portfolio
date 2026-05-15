@@ -21,39 +21,78 @@ Production-grade enterprise software portfolio with full CMS.
     └── utils/
 ```
 
-## Setup
+## How to Run
 
 ### Prerequisites
 - Node.js 20+
-- MongoDB Atlas account
-- Cloudinary account
-- Gmail account with App Password
+- MongoDB Atlas account (or local MongoDB)
+- Cloudinary account (optional, for image uploads)
+- Gmail account with App Password (optional, for contact emails)
 
-### 1. Client (this directory)
+### Quick Start (Windows PowerShell / macOS / Linux)
 
+#### 1. Install dependencies
+
+**Frontend:**
 ```bash
 npm install
-cp .env.example .env  # edit VITE_API_URL if needed
+```
+
+**Backend:**
+```bash
+cd server
+npm install --legacy-peer-deps
+```
+
+#### 2. Set up environment variables
+
+Create `server/.env`:
+```env
+MONGO_URI=mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/?appName=Cluster0
+CLIENT_URL=http://localhost:5173
+PORT=5000
+JWT_SECRET=your_jwt_secret_key
+JWT_REFRESH_SECRET=your_refresh_secret_key
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+EMAIL_USER=your_email@gmail.com
+EMAIL_PASS=your_app_password
+ADMIN_EMAIL=admin@example.com
+NODE_ENV=development
+```
+
+#### 3. Run both servers concurrently
+
+**Terminal 1 — Backend (port 5000):**
+```bash
+cd server
 npm run dev
 ```
 
-### 2. Server
-
+**Terminal 2 — Frontend (port 5173):**
 ```bash
-cd server
-npm install
-# Edit server/.env with your real credentials
 npm run dev
 ```
 
-### 3. Seed database
+#### 4. Access the app
+
+- **Frontend:** http://localhost:5173
+- **Backend API:** http://localhost:5000/api
+- **Admin panel:** http://localhost:5173/admin
+
+#### 5. (Optional) Seed database with sample data
 
 ```bash
 cd server
-node seed.js
-# Creates admin user: admin@example.com / Admin@123
-# Seeds 6 projects, 4 blog posts, 5 team members
+npm run seed
 ```
+
+Creates:
+- Admin user: `admin@example.com` / `Admin@123`
+- 6 sample projects
+- 4 blog posts
+- 5 team members
 
 ## URLs
 - Frontend: http://localhost:5173
